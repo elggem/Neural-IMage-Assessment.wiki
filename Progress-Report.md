@@ -113,7 +113,8 @@ For the evaluation we first define the following categories:
 We then perform our evaluation on the combinations of subsets of the test data:
 
 | Experiment  | Resolution | Bitrate | Expectation            | Avg. VMAF |
-| 1           | High         High    | expected best score    |           |
+|-------------|------------|---------|------------------------|-----------|
+| 1           | High       | High    | expected best score    |           |
 | 2           | High       | Medium  |                        |           |
 | 3           | High       | Low     | res. or vbr comparison |           |
 | 4           | Medium     | High    |                        |           |
