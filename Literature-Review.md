@@ -1,4 +1,4 @@
-Below are summaries of papers I have read for the project.
+Below are summaries of papers relevant to the project.
 
 ## NIMA: Neural Image Assessment
 
