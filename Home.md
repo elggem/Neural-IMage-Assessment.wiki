@@ -1,1 +1,8 @@
-Welcome to the Neural-IMage-Assessment wiki!
+# Welcome to the Neural-IMage-Assessment wiki!
+
+The aim of this project is to investigate Deep Learning approaches for estimation of image quality in transcribed video transmissions from video games. Video games use 2D or 3D graphics engines to draw a scene using a graphics processing unit. In the case of cloud gaming, these images are rendered on a remote server and transmitted to the client by compressing them as a video stream. Compression of video can have artefacts such as blockiness (due to low bitrate), or blurriness (due to low resolution). Given an appropriate dataset of images from real-world video transmissions alongside an objective quality score, can we accurately judge the quality of the pictures using a neural network?
+
+## Page Index
+  - [[Progress Report|progressreport]]: General notes about the progress.
+  - [[Literature Review|literaturereview]]: Summaries of relevant papers.
+  - [[How to use 3D Convolutions|3dconvreport]]: Report on how to potentially use videos for evaluation instead of images.
