@@ -1,5 +1,3 @@
-# Video Quality Estimation Task
-
 Our investigations so far have focused on a subset of the GISET dataset and using a normal 2D CNN based network architecture called NIMA. Because the task of our project is video quality estimation we might want to consider approaches specifically for dealing with video data, that is, models that model the temporal dependencies between frames of a single sequence.
 
 3D Convolutional layers have been shown to be suitable for spatiotemporal feature learning (see 2).
