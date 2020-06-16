@@ -9,9 +9,9 @@ As an alternative to Google Drive, Google Cloud Storage can be used as a persist
 We measured the following speeds when accessing data on the different drives using an rsync copy command:
 
 | Type               |  Google Drive               | Google Cloud Storage hosted in same region as Colab VM | Local to local VM Storage  |
+|--------------------|-----------------------------|--------------------------------------------------------|----------------------------|
 | Individual Images  |  ~2MB/s  (big fluctuations) | TBD                                                    | TBD                        |
 | Single Archive     |  ~30MB/s (big variance)     | TBD                                                    | TBD                        |
-
 
 ## GISET_IMAGES Dataset
 
