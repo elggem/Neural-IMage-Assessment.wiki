@@ -1,14 +1,17 @@
-
-
 ## Using Google Colab
 
-Within this project we decided to use Google Colab for our model training and evaluation. Colab can access large datasets stored on Google Cloud, which is beneficial for us because we potentially have very large datasets.
+In the initial stages of the project we decided to use Google Colab for our model training and evaluation. The motivation was to use the cheap available resources it provides and the capability to access large datasets using Google Drive, which is beneficial for us because we potentially have large video datasets later in this project.
 
-Unfortunately the performance in accessing files on Google Drive from Colab is very slow. For this reason we copy the entire dataset to the Colab instance prior to training. This presents a limitation because there is only ~35GB of free space available on a Colab GPU instance as of this time. In the future we might investigate migrating the project from Colab for this reason.
+Unfortunately our investigations found the performance in accessing files on Google Drive from Colab is very slow. Speed when accessing the individual images is only ~2MB/s, when accessing the dataset as a large 13GB archive it is ~35MB/s. For this reason we copied the entire dataset to the Colab instance prior to training. This presents a limitation because there is only ~35GB of free space available on a Colab GPU instance as of this time. During the investigations we reached a download quota built-in to Google Drive which made further investigations into the combination of Colab and Gdrive impossible.
 
-Copy speed with little small files ~2.3MB/s, access speed with one large tar file ~35MB/s
+As an alternative to Google Drive, Google Cloud Storage can be used as a persistent store for Colab. Some articles report much faster access times to these stores. We followed [this guide](https://ostrokach.gitlab.io/post/google-colab-storage/) to set up a GCS bucket and mount it in our Colab instance using `gcsfuse`. The guide also provides some performance measurements for different persistent storage options on Google Colab.
 
-Another solution to this might be to use Google Cloud Storage instead of Drive as a persistent store, as it seems to have much better performance.
+We measured the following speeds when accessing data on the different drives using an rsync copy command:
+
+| Type               |  Google Drive               | Google Cloud Storage hosted in same region as Colab VM | Local to local VM Storage  |
+| Individual Images  |  ~2MB/s  (big fluctuations) | TBD                                                    | TBD                        |
+| Single Archive     |  ~30MB/s (big variance)     | TBD                                                    | TBD                        |
+
 
 ## GISET_IMAGES Dataset
 
@@ -16,37 +19,33 @@ At the beginning of the project I received a dataset of images from video game t
 
 Contained in the dataset is a folder called `Samples` which contains 432 folders. Each folder is named as such: `Samples/GAMENAME_FPS_CLIPLENGTH_PARTNUMBER_RESOLUTION_BITRATE_CODEC`. Each sample contains 18 images. The dataset contains samples for the following fields:
 
-  - GAMENAME: CSGO, DiabloIII, Dota2, FIFA17, H1Z1, Hearthstone, HeroesOfTheStorm, LoL, PU, ProjectCar, ProjectCars, StarCraftII, WoW
-  - FPS: 30fps, 30FPS (case difference for some games)
-  - CLIPLENGTH: 30sec, 30Sec (case difference for some games)
-  - PARTNUMBER: Part1, Part2
-  - RESOLUTION: 640x480, 1280x720, 1920x1080
-  - BITRATE: 300, 400, 500, 600, 750, 900, 1000, 1200, 1500, 1600, 2000, 2500, 3000, 4000, ...
-  - CODEC: x264
+  - *GAMENAME*: CSGO, DiabloIII, Dota2, FIFA17, H1Z1, Hearthstone, HeroesOfTheStorm, LoL, PU, ProjectCar, ProjectCars, StarCraftII, WoW
+  - *FPS*: 30fps, 30FPS (case difference for some games)
+  - *CLIPLENGTH*: 30sec, 30Sec (case difference for some games)
+  - *PARTNUMBER*: Part1, Part2
+  - *RESOLUTION*: 640x480, 1280x720, 1920x1080
+  - *BITRATE*: 300, 400, 500, 600, 750, 900, 1000, 1200, 1500, 1600, 2000, 2500, 3000, 4000, ...
+  - *CODEC*: x264
 
-Alongside the Samples folder is an Excel sheet, which contains the VMAF scores for every sample in the dataset.
+The dataset is a subset of the available images in the full GISET dataset. Alongside the Samples folder was an Excel sheet, which contains the VMAF scores for all samples of the original dataset.
 
 ### Preprocessing steps
 
-  - Preprocessing the score labels:
-    - First, the provided Excel sheet was converted into a CSV file.
-    - The original label file contained scores for all images in the original GISET. Because we only train on a subset of the data here, we generate a file that contains scores only for those files that are present in our dataset.
-  - Resizing the images
-    - It might be beneficial to rescale all images to a specific smaller size prior to training. We implemented this functionality in an notebook that can rescale the images directly on Google Drive.
-  - Splitting the dataset into test/val/training data
-    - TODO picking out resolution/bitrate for testing
-    - TODO important what is the strategy here?
+In order to train NIMA we performed several preprocessing steps on the provided dataset:
 
-#### Preprocessing ideas
+1. The provided Excel sheet was converted to CSV. The original label file contained scores for all images in the original GISET. Because we only train on a subset of the data here, we generate a file that contains scores only for those files that are present in our dataset. The code for this is in the project root in the file `data-preprocessing.py`.
 
-  - Instead of resizing original images, why dont we extract random 224x224 crops from the images and train on that? During evaluation make patch based approach.
+2. We might want to investigate the posibility of resizing all images to a smaller size prior to training. We implemented this functionality in `data-preprocessing.py`.
 
+3. We will implement functionality to split the dataset according to GAMENAME, BITRATE and RESOLUTION into training/validation/test datasets also in `data-preprocessing.py`. Exact specifications below in the results section.
+
+4. We will investigate the possibility of different patch based cropping techniques to augment our dataset during training.
 
 ## Model
 
 ### Choosing the base NIMA code
 
-We considered three publicly available implementations of NIMA for this project. To choose the best one we considered maturity of the code, available base models, compatability with our our dataset, availability of other loss functions, and portability to run on Google Colab.
+We considered three publicly available implementations of NIMA for this project. To choose the best one we considered maturity of the code, available base models, compatability with our our dataset, availability of other loss functions, and portability to run on Google Colab. Based on our priorities we choose the *kentsyx* implementation for our work, and modify it for use with our dataset
 
   - [master/nima](https://github.com/master/nima) (The original NIMA implementation)
     - Maturity: Very simple research code, not very well organized.
@@ -76,26 +75,30 @@ We considered three publicly available implementations of NIMA for this project.
     - Other loss functions: EMD implemented, extension possible
     - Portability: Simple Pytorch implementation, should run fine. Tensorboard compatability.
 
-Based on our priorities we choose the *kentsyx* implementation for our work, and modify it for use with our dataset
 
 ### Modifications to NIMA Code
 
-  - Reading our Dataset: TODO describe
-  - Modifying Loss function: TODO describe
-  - Running on Colab: TODO describe
-  - Evaluation Code: TODO describe
+  - Reading our Dataset: Minimal modifications were necessary to modify our base model to be able to read the GISET dataset instead of AVA. These modifications were done in the `dataset/dataset.py` and `model/model.py` files.
+  - Running on Colab: To run the code on Colab there is an interactive Python script currently stored in Google Drive. It will be checked into the repository alongside instructions for how to run it later on.
+  - Modifying Loss function: TODO
+  - Evaluation Code: TODO
 
 ### Model choices
 
   - Network Architecture: VGG-16
 
-### Possible Problems with NIMA
 
-  - One of the primary contributions of the NIMA paper is that the authors use an EMD loss for training. This makes sense and provides a nice gradient when working with a distribution of ratings as available in the AVA dataset. The other datasets considered by the authors (TID2013 and LIVE) do not contain a full distribution but mean and standard deviation. In our dataset, however, we just get one VMAF
+## Experiments
+
+We want to investigate several changes to the baseline NIMA:
+
+  1. Loss Function: One of the primary contributions of the NIMA paper is that the authors use an EMD loss for training. This makes sense and provides a nice gradient when working with a distribution of ratings as available in the AVA dataset. The other datasets considered by the authors (TID2013 and LIVE) do not contain a full distribution but mean and standard deviation. In our dataset, however, we just get one VMAF
+  2. Data Augmentation: In order to augment our dataset we can test different strategies for augmenting the dataset. Two possible strategies are considered:
+    1. Taking random 224x224 crops from the fullsized original images during training.
+    2. Resizing the images to a small size and then taking random crops from the scaled images.
 
 
-
-# Results
+## Results
 
 We evaluate the dataset to test wether or not it can accurately score images based on their blockiness (bitrate) and blurriness (resolution). These labels are included in the dataset.
 
@@ -124,4 +127,4 @@ We then perform our evaluation on the combinations of subsets of the test data:
 | 8           | Low        | Medium  |                        |           |
 | 9           | Low        | Low     | expected lowest score  |           |
 
-Plot of average VMAF score with confidences for 9 values for evaluation.
+TODO: Plot of average VMAF score with confidences for 9 values for evaluation.
