@@ -6,13 +6,14 @@ Unfortunately our investigations found the performance in accessing files on Goo
 
 As an alternative to Google Drive, Google Cloud Storage can be used as a persistent store for Colab. Some articles report much faster access times to these stores. We followed [this guide](https://ostrokach.gitlab.io/post/google-colab-storage/) to set up a GCS bucket and mount it in our Colab instance using `gcsfuse`. The guide also provides some performance measurements for different persistent storage options on Google Colab.
 
-We measured the following speeds when accessing data on the different drives using an rsync copy command:
-
+We measured the following speeds when accessing data on the different drives using an rsync copy command. Overall we can observe a 3x speed increase when accessing files from GCS instead of drive.
 
 | Type               |  Google Drive               | Google Cloud Storage hosted in same region as Colab VM |
 |--------------------|-----------------------------|--------------------------------------------------------|
-| Individual Images  |  ~2MB/s  (big variance)     | TBD                                                    |
+| Individual Images  |  ~2MB/s  (big variance)     | ~6.67MB/s                                              |
 | Single Archive     |  ~30MB/s (big variance)     | ~100MB/s (big variance)                                |
+
+
 
 ## GISET_IMAGES Dataset
 
