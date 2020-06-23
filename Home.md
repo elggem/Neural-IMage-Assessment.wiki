@@ -3,7 +3,7 @@ The aim of this project is to investigate Deep Learning approaches for estimatio
 ## Table of Contents
 
 ### Practical
-  - [[Progress Report]]: General notes about the progress.
+  - [[Progress Report]]: Project progress report and diary.
   - [[Computational Resources]]: Practical considerations about computational resources used in this project.
   - [[Gameplay Transmission Test Samples Dataset]]: Description of the dataset used in this project.
 
