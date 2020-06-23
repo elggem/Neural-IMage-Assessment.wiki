@@ -15,7 +15,7 @@ We measured the following speeds when accessing data on the different drives usi
 
 ## Using TU Berlin HPC Cluster
 
-Later in the project we switched to computation using the TU Berlin HPC Cluster, which provides better performance and stability. Special care needs to be taken when setting up the Python environment, but overall the cluster is easy to use.
+Later in the project we also enabled computation using the TU Berlin HPC Cluster, which provides better performance and stability. Special care needs to be taken when setting up the Python environment, but overall the cluster is easy to use. Availability can be spotty when resources are taken up.
 
 ## Gameplay Transmission Test Samples (GTTS) Dataset
 
