@@ -7,6 +7,7 @@ Below are summaries of papers relevant to the project.
 Eval Datasets
 
 | Name and Link | Reference Data | Distorted Data | Labels |
+|---------------|----------------|----------------|--------|
 | [GVSET](https://kingston.app.box.com/v/GamingVideoSET): GamingVideoSET | 24 videos from 12 games, 30s duration, 1080p @ 30fps. | multiple resolution/bitrate pairs using H264, 576 distorted video sequences | Subjective ratings for 90 sequences and per-frame scores for several FR/RR metrics of the whole dataset. |
 | KUGVD	| Six reference video sequences from [here](https://ieeexplore.ieee.org/document/8727887) | 144 distorted video sequences  | Per-frame FR and RR metrics and OS scores for 90 sequences. |
 | [NFLX-PD](https://drive.google.com/drive/folders/0B3YWNICYMBIweGdJbERlUG9zc0k): Netflix Public Datasets | 9 non-gaming source video sequences 1080p @ 24/25/30 fps. | multiple resolution/bitrate pairs  | |
