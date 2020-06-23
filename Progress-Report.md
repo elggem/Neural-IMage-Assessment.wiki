@@ -13,9 +13,11 @@ We measured the following speeds when accessing data on the different drives usi
 | Individual Images  |  ~2MB/s  (big variance)     | ~6.67MB/s                                              |
 | Single Archive     |  ~30MB/s (big variance)     | ~100MB/s (big variance)                                |
 
+## Using TU Berlin HPC Cluster
 
+Later in the project we switched to computation using the TU Berlin HPC Cluster, which provides better performance and stability. Special care needs to be taken when setting up the Python environment, but overall the cluster is easy to use.
 
-## GISET_IMAGES Dataset
+## Gameplay Transmission Test Samples (GTTS) Dataset
 
 At the beginning of the project I received a dataset of images from video game transmissions alongside their respective Video Multimethod Assessment Fusion (VMAF) scores. VMAF is an objective full-reference video quality metric developed by Netflix for judging video transmissions.
 
@@ -35,7 +37,7 @@ The dataset is a subset of the available images in the full GISET dataset. Along
 
 In order to train NIMA we performed several preprocessing steps on the provided dataset:
 
-1. The provided Excel sheet was converted to CSV. The original label file contained scores for all images in the original GISET. Because we only train on a subset of the data here, we generate a file that contains scores only for those files that are present in our dataset. The code for this is in the project root in the file `data-preprocessing.py`.
+1. The provided Excel sheet was converted to CSV. The original label file contained scores for all images in the original dataset GTTS is derived from. Because we only train on a subset of the data here, we generate a file that contains scores only for those files that are present in our dataset. The code for this is in the project root in the file `data-preprocessing.py`.
 
 2. We might want to investigate the posibility of resizing all images to a smaller size prior to training. We implemented this functionality in `data-preprocessing.py`.
 
@@ -80,7 +82,7 @@ We considered three publicly available implementations of NIMA for this project.
 
 ### Modifications to NIMA Code
 
-  - Reading our Dataset: Minimal modifications were necessary to modify our base model to be able to read the GISET dataset instead of AVA. These modifications were done in the `dataset/dataset.py` and `model/model.py` files.
+  - Reading our Dataset: Minimal modifications were necessary to modify our base model to be able to read the GTTS dataset instead of AVA. These modifications were done in the `dataset/dataset.py` and `model/model.py` files.
   - Running on Colab: To run the code on Colab there is an interactive Python script currently stored in Google Drive. It will be checked into the repository alongside instructions for how to run it later on.
   - Modifying Loss function: TODO
   - Evaluation Code: TODO
