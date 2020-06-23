@@ -32,7 +32,7 @@ Training the model happens in three phases:
     - Since VMAF only works on a frame level, Partial PSNR is used to determine the quality and weight of how each patch contributed to the overall VMAF score. For the patch i of frame j, weight and quality are calculated as follows:
       - Weight: <img src="https://latex.codecogs.com/gif.latex?W_{(i,&space;j)}=P&space;P&space;S&space;N&space;R_{(i,&space;j)}&space;/&space;P&space;S&space;N&space;R_{j}" title="W_{(i, j)}=P P S N R_{(i, j)} / P S N R_{j}" />
       - Quality: <img src="https://latex.codecogs.com/gif.latex?V&space;M&space;A&space;F_{(i,&space;j)}=V&space;M&space;A&space;F_{j}&space;*&space;W_{(i,&space;j)}" title="V M A F_{(i, j)}=V M A F_{j} * W_{(i, j)}" />
-    - PSNR works as a metric, because it avoids any conent vias or scaling adjustment.
+      - PSNR works as a metric, because it avoids any conent vias or scaling adjustment.
   2. Fine-tuning
     - Once the model is trained on VMAF, it is fine-tuned using MOS contained in GISET using blockiness and blurriness subjective ratings using transfer learning: 33 layers of DenseNet-121 are retrained.
 	- The same Partial PSNR weighting method is applied.
