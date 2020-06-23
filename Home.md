@@ -9,7 +9,7 @@ The aim of this project is to investigate Deep Learning approaches for estimatio
 
 ### Theory
   - [[Literature Review]]: Summaries of relevant papers.
-  - [[Annotation of quality and qeight of invidiual image patches]]: Determining quality and weight of individual patches using full-reference methods Partial PSNR and VMAF.
+  - [[Annotation of quality and weight of individual image patches]]: Determining quality and weight of individual patches using full-reference methods Partial PSNR and VMAF.
   - [[Using Video Datasets with 3D Convolutions]]: Preliminary investigations on how to potentially use videos for evaluation instead of images and analyse spatiotemporal features using 3D convolutions.
 
 ### NIMA Experiment
