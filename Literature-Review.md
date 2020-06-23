@@ -1,10 +1,50 @@
 Below are summaries of papers relevant to the project.
 
+
 ## DEMI: Deep Video Quality Estimation Model using Perceptual Video Quality Dimensions
 
-### Datasets used for evaluation
+### Introduction
 
-Eval Datasets
+DEMI is a no-reference based quality estimation model using a CNN for frame-level quality prediction and a random forest algorithm for video-level quality prediction. It uses three major components and training phases. It is trained and evaluated using multiple gaming video and image quality estimation datasets.
+
+
+### Perceptual Video Quality Dimensions
+
+The ITU-T Rec. P.918 introduced three perceptual video quality dimensions which are also considered in DEMI
+
+  - Fragmentation (FRA): Torn and blockiness for example from low coding bitrate.
+  - Unclearness (UCL): Unclear and blurry image for example from upscaling a low resolution.
+  - Discontinouty (DIC): Interruptions in flow of the video, for example due to low framerate.
+
+### Model Architecture
+
+Three components in the model:
+
+  1. CNN to predict the frame level blurriness and blockiness
+  2. Temporal complexity index which is based on Block motion esitmation and Temporal Index.
+  3. The predicted blockiness, blurriness, TI and BM for multiple patches of a video is pooled using a random forest model to predict the video quality.
+
+Training the model happens in three phases:
+  1. VMAF Training
+    - For training an objective full-reference video quality metric called VMAF is used.
+    - GVSET, KUGVD, NFLX-PD are used.
+    - Underlying CNN architecture DenseNET-121 is chosen.
+    - Since VMAF only works on a frame level, Partial PSNR is used to determine the quality and weight of how each patch contributed to the overall VMAF score. For the patch i of frame j, weight and quality are calculated as follows:
+      - Weight: <img src="https://latex.codecogs.com/gif.latex?W_{(i,&space;j)}=P&space;P&space;S&space;N&space;R_{(i,&space;j)}&space;/&space;P&space;S&space;N&space;R_{j}" title="W_{(i, j)}=P P S N R_{(i, j)} / P S N R_{j}" />
+      - Quality: <img src="https://latex.codecogs.com/gif.latex?V&space;M&space;A&space;F_{(i,&space;j)}=V&space;M&space;A&space;F_{j}&space;*&space;W_{(i,&space;j)}" title="V M A F_{(i, j)}=V M A F_{j} * W_{(i, j)}" />
+    - PSNR works as a metric, because it avoids any conent vias or scaling adjustment.
+  2. Fine-tuning
+    - Once the model is trained on VMAF, it is fine-tuned using MOS contained in GISET using blockiness and blurriness subjective ratings using transfer learning: 33 layers of DenseNet-121 are retrained.
+	- The same Partial PSNR weighting method is applied.
+  3. Video-level
+	- A Random Forest training algorithm is used to fine-tune the model using temporal features for better prediction at the video level.
+	- GVSET, KUGVD, NFLX-PD and a subset of CGVDS are used.
+	- Nine patches and every 20th frame are considered.
+
+The final model with all three components and training phases is called DEMI and evaluation is performed. CGVDS and Live-NFLX-1 are used for testing the model performance.
+
+
+### Datasets used for evaluation
 
 | Name and Link | Reference Data | Distorted Data | Labels |
 |---------------|----------------|----------------|--------|
@@ -14,6 +54,8 @@ Eval Datasets
 | [NFLX-SVQD](https://live.ece.utexas.edu/research/LIVE_NFLX_II/live_nflx_plus.html): LIVE-NFLX-II Subjective Video QoE Database 	| 15 source videos  | multiple resolution/bitrate pairs using H264, 420 distorted sequences | includes objective and subjective quality ratings. |
 | [GISET](https://github.com/stootaghaj/GISET): GamingImageSET | Derived from 164 images extracted from GVSET | Three encoded images per reference, one with blockiness, blurriness and mix | 
 | [CGVDS](https://drive.google.com/open?id=1wfiuShlLcbpjMkQ3ZkIlJAYcZeEwlifl): Cloud Gaming Video Datasets 	| large number of cloud gaming recordings @ 60fps | 480p, 720p, 1080p @ 20/30/60fps	| Results from five different subjective studies |
+
+
 
 ## NIMA: Neural Image Assessment
 
