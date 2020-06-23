@@ -1,5 +1,19 @@
 Below are summaries of papers relevant to the project.
 
+## DEMI: Deep Video Quality Estimation Model using Perceptual Video Quality Dimensions
+
+### Datasets used for evaluation
+
+Eval Datasets
+
+| Name and Link | Reference Data | Distorted Data | Labels |
+| [GVSET](https://kingston.app.box.com/v/GamingVideoSET): GamingVideoSET | 24 videos from 12 games, 30s duration, 1080p @ 30fps. | multiple resolution/bitrate pairs using H264, 576 distorted video sequences | Subjective ratings for 90 sequences and per-frame scores for several FR/RR metrics of the whole dataset. |
+| KUGVD	| Six reference video sequences from [here](https://ieeexplore.ieee.org/document/8727887) | 144 distorted video sequences  | Per-frame FR and RR metrics and OS scores for 90 sequences. |
+| [NFLX-PD](https://drive.google.com/drive/folders/0B3YWNICYMBIweGdJbERlUG9zc0k): Netflix Public Datasets | 9 non-gaming source video sequences 1080p @ 24/25/30 fps. | multiple resolution/bitrate pairs  | |
+| [NFLX-SVQD](https://live.ece.utexas.edu/research/LIVE_NFLX_II/live_nflx_plus.html): LIVE-NFLX-II Subjective Video QoE Database 	| 15 source videos  | multiple resolution/bitrate pairs using H264, 420 distorted sequences | includes objective and subjective quality ratings. |
+| [GISET](https://github.com/stootaghaj/GISET): GamingImageSET | Derived from 164 images extracted from GVSET | Three encoded images per reference, one with blockiness, blurriness and mix | 
+| [CGVDS](https://drive.google.com/open?id=1wfiuShlLcbpjMkQ3ZkIlJAYcZeEwlifl): Cloud Gaming Video Datasets 	| large number of cloud gaming recordings @ 60fps | 480p, 720p, 1080p @ 20/30/60fps	| Results from five different subjective studies |
+
 ## NIMA: Neural Image Assessment
 
 [NIMA](https://arxiv.org/pdf/1709.05424.pdf) uses a Convolutional Neural Network (CNN) to perform aesthetic and technical quality estimation of images.
