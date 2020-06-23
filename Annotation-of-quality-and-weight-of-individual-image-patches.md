@@ -20,7 +20,18 @@ Quality:
 
 ## Code
 
-Measurement of PSNR can be performed using [Tensorflow](https://www.tensorflow.org/api_docs/python/tf/image/psnr), [Scikit](http://www.scikit-video.org/stable/modules/generated/skvideo.measure.psnr.html) or [OpenCV](https://docs.opencv.org/master/d8/d0c/classcv_1_1quality_1_1QualityPSNR.html).
+Measurement of PSNR can be performed using [Tensorflow](https://www.tensorflow.org/api_docs/python/tf/image/psnr), [Scikit](http://www.scikit-video.org/stable/modules/generated/skvideo.measure.psnr.html) or [OpenCV](https://docs.opencv.org/master/d8/d0c/classcv_1_1quality_1_1QualityPSNR.html). We chose Tensorflow for our implementation and the code can be found [here](https://github.com/elggem/Neural-IMage-Assessment/blob/master/data-preprocessing/partial-psnr.py). The Partial PSNR is calculated like this:
+
+```
+def get_patch_weight(sample, reference, sample_patch, reference_patch):
+    partial_psnr = tf.image.psnr(sample_patch, reference_patch, max_val=255).numpy()
+    psnr = tf.image.psnr(sample, reference, max_val=255).numpy()
+    return partial_psnr / psnr
+
+def get_patch_quality(sample, reference, sample_patch, reference_patch, score):
+    return score * get_patch_weight(sample, reference, sample_patch, reference_patch)
+
+``` 
 
 
 
