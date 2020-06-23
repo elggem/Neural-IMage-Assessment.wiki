@@ -3,8 +3,7 @@ A quick diary of progress within the project.
 ### June 23rd
   - Cleanup of project Wiki page
   - Literature Review DEMI paper
-  - Considerations about using Partial PSNR
-  - Preliminary code for calculating partial PSNR for GTTS.
+  - Wiki page and code for calculating partial PSNR for GTTS.
   - Using HPC Cluster for computation
 
 ### June 16th
