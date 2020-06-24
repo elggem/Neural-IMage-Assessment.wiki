@@ -4,6 +4,7 @@ A quick diary of progress within the project.
   - Cleanup of project Wiki page
   - Literature Review DEMI paper
   - Wiki page and code for calculating partial PSNR for GTTS.
+  - Experiments computing empirical distributions of patch quality across frames.
   - Using HPC Cluster for computation
 
 ### June 16th
