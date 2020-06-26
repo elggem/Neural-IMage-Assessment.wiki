@@ -14,7 +14,7 @@ Given to us is a set of reference images and samples compressed with various com
  
 We then split these labels into training and test data as follows:
 
-  1. Extract all samples from the game "CSGO" and save in test set.
-  2. Extract one/two/three samples from each of the other games and save in test set.
+  1. Extract all samples from the game "CSGO" and save in test set, also extract one/two/three samples from each of the other games and save in test set.
+  2. Extract one/two/three samples from each of the other games and save in validation set.
 
-Using this method we obtain XXX training labels and XXX test labels.
+Using this method we obtain XXX training, XXX validation and XXX test labels in the files `pq_labels_train/val/test.csv`.
