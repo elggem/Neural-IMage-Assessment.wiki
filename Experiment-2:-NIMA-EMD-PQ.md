@@ -8,9 +8,9 @@ We perform the following steps in order to produce labels:
 
   1. Generate a list of sample/reference image pairs available in our dataset (we obtained 6324 pairs with the data provided)
   2. For each pair do:
-    1. Extract a stack of overlapping patches from sample and reference frame. (We use a stride of `image_size/4` obtaining 496 patches for each 1080p frame).
-    2. Calculate the Partial PSNR for each patch in the stack.
-    3. Store the sample name, mean, standard deviation and normalized histogram from Partial PSNR.
+    - Extract a stack of overlapping patches from sample and reference frame. (We use a stride of `image_size/4` obtaining 496 patches for each 1080p frame).
+    - Calculate the Partial PSNR for each patch in the stack.
+    - Store the sample name, mean, standard deviation and normalized histogram from Partial PSNR.
 
 We then split these labels into training and test data as follows:
 
