@@ -2,9 +2,9 @@
 
 In these experiments we generate patch quality distributions for each sample/reference pair in our dataset and train NIMA on it using the Earth Movers Distance.
 
-# Data preprocessing
+# Data Labeling
 
-We perform the following steps in order to produce labels:
+Given to us is a set of reference images and samples compressed with various combinations of resolution and bitrate. We also have VMAG scores for each of the samples. We perform the following steps in order to produce the patch quality (PQ) labels:
 
   1. Generate a list of sample/reference image pairs available in our dataset (we obtained 6324 pairs with the data provided)
   2. For each pair do:
