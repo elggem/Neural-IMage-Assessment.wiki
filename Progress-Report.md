@@ -1,5 +1,8 @@
 A quick diary of progress within the project.
 
+### July 1st
+  - Patch quality distribution approach experiment
+
 ### June 23rd
   - Cleanup of project Wiki page
   - Using HPC Cluster for computation
