@@ -14,5 +14,5 @@ The aim of this project is to investigate Deep Learning approaches for estimatio
 
 ### NIMA Experiment
   - [[Experiment 1: NIMA]]: Report on using NIMA for accurately scoring blockiness and blurriness based on full-reference metrics.
-  - [[Experiment 2: NIMA EMD PQ]]: Report on training NIMA on Patch Quality Distribution Labels and optimizing using EMD distance.
+  - [[Experiment 2: Training NIMA on Patch Quality Distributions]]: Report on training NIMA on Patch Quality Distribution Labels and optimizing using EMD distance.
   - [[Readme of original NIMA code used in this repository|Original Implementation Readme]].
