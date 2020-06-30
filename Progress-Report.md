@@ -1,6 +1,9 @@
 A quick diary of progress within the project.
 
 ### July 1st
+  - Changes to model to work on 100 classes
+  - Data preprocessing scripts to generate PQD, ANV, ANF
+  - Formalizing Test/Train/Val split procedure
   - Patch quality distribution approach experiment
 
 ### June 23rd
