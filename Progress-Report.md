@@ -1,5 +1,14 @@
 A quick diary of progress within the project.
 
+### July 8th
+  - Running of experiments on Cluster
+  - Fixed bug for probability mass distribution normalization
+  - Heatmap Visualizations
+  - Result analysis code 'analysis/results.py'
+  - Update 'test.py' to work
+  - Network tweaks and bugfixes
+  - Obtained first results
+
 ### July 1st
   - Changes to model to work on 100 classes
   - Data preprocessing scripts to generate PQD, ANV, ANF
