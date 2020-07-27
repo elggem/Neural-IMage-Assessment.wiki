@@ -13,6 +13,6 @@ The aim of this project is to investigate Deep Learning approaches for estimatio
   - [[Using Video Datasets with 3D Convolutions]]: Preliminary investigations on how to potentially use videos for evaluation instead of images and analyse spatiotemporal features using 3D convolutions.
 
 ### NIMA Experiment
-  - [[Experiment 1: NIMA]]: Report on using NIMA for accurately scoring blockiness and blurriness based on full-reference metrics.
+  - [[Why we chose this NIMA implementation]]: Report on using NIMA for accurately scoring blockiness and blurriness based on full-reference metrics.
   - [[Experiment 2: Training NIMA on Patch Quality Distributions]]: Report on training NIMA on Patch Quality Distribution Labels and optimizing using EMD distance.
   - [[Readme of original NIMA code used in this repository|Original Implementation Readme]].
