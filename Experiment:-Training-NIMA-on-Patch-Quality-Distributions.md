@@ -24,9 +24,9 @@ We evaluate the dataset to test wether or not it can accurately score images bas
 For the evaluation we first define the following categories:
 
   - Bitrate:
-    - Low:    <1000
-    - Medium: 1000-2000
-    - High:   >2000
+    - Low:    300-750
+    - Medium: 900-1600
+    - High:   2000-4000
   - Resolution:
     - Low:    640x480
     - Medium: 1280x720
@@ -34,17 +34,16 @@ For the evaluation we first define the following categories:
 
 We then perform our evaluation on the combinations of subsets of the test data:
 
-| Experiment  | Resolution | Bitrate | Expectation            | Avg. VMAF |
-|-------------|------------|---------|------------------------|-----------|
-| 1           | High       | High    | expected best score    |           |
-| 2           | High       | Medium  |                        |           |
-| 3           | High       | Low     | res. or vbr comparison |           |
-| 4           | Medium     | High    |                        |           |
-| 5           | Medium     | Medium  | expected medium score  |           |
-| 6           | Medium     | Low     |                        |           |
-| 7           | Low        | High    | res. or vbr comparison |           |
-| 8           | Low        | Medium  |                        |           |
-| 9           | Low        | Low     | expected lowest score  |           |
-
-TODO: Plot of average VMAF score with confidences for 9 values for evaluation.
+| Experiment  | Resolution | Bitrate |  N  | PQD MSE | ANV MSE | ANF MSE |
+|-------------|------------|---------|-----|---------|---------|---------|
+| 1           | All        | All     | 663 | *110.59*|  121.98 |  115.45 |
+| 2           | High       | All     | 202 |   77.58 |   85.68 |  *74.30*|
+| 3           | Medium     | All     | 247 |  111.50 | *109.30*|  115.57 |
+| 4           | Low        | All     | 214 | *140.69*|  170.89 |  154.14 |
+| 5           | All        | High    | 160 | * 63.17*|   83.27 |   68.96 |
+| 6           | All        | Medium  | 280 | *106.93*|  110.17 |  109.46 |
+| 7           | All        | Low     | 223 | *149.20*|  164.60 |  156.31 |
+| 8           | High       | High    | 097 | * 54.07*|   75.70 |   65.19 |
+| 9           | Medium     | Medium  | 204 | * 99.68*|  *99.29*|  108.39 |
+| 10          | Low        | Low     | 120 | *159.53*|  203.59 |  174.06 |
 
