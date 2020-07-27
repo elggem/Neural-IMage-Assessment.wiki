@@ -1,5 +1,9 @@
 A quick diary of progress within the project.
 
+### July 29th
+  - Results from second runs
+  - Final presentation
+
 ### July 15th
   - Mean Squared Error Plots
   - Models completed training
