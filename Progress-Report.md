@@ -1,5 +1,10 @@
 A quick diary of progress within the project.
 
+### July 15th
+  - Mean Squared Error Plots
+  - Models completed training
+  - Preliminary discussion of results
+
 ### July 8th
   - Running of experiments on Cluster
   - Fixed bug for probability mass distribution normalization
